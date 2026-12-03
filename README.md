@@ -1,30 +1,71 @@
+
 # React Chat Web
 
-Frontend indipendente per il sistema di messaggistica `node-chat-service`.
+A modular React and TypeScript frontend prototype for a messaging application.
 
-## Avvio locale
+## Overview
 
-Richiede Node.js 24 e npm.
+The project provides a lightweight user interface for browsing
+conversations and displaying conversation details.
 
-```sh
+It uses URL-based navigation and local demonstration data,
+with a feature-oriented project structure.
+
+## Current Implementation
+
+- Conversation list and detail views.
+- URL-based conversation selection.
+- Responsive application layout.
+- React Router integration.
+- Routing tests.
+- TypeScript type checking and linting.
+
+The current interface uses local demonstration data.
+It is not connected to a live messaging backend.
+
+## Technology Stack
+
+- React
+- TypeScript
+- Vite
+- React Router
+- ESLint
+- Prettier
+
+## Getting Started
+
+Requirements: Node.js 24 and npm.
+
+```bash
 npm ci
 npm run dev
 ```
 
-## Verifiche
+## Quality Checks
 
-```sh
+```bash
 npm run typecheck
 npm run lint
 npm test
 npm run build
 ```
 
-## FE00-US01
+## Project Structure
 
-- `src/app` avvia React e compone il routing. Qui saranno collegati i provider e gli adapter quando introdotti.
-- `src/modules/chat/presentation` contiene la schermata chat e usa l'URL per identificare la conversazione selezionata.
-- I layer `domain`, `application` e `infrastructure` saranno introdotti nei moduli che ne hanno bisogno. Domain e application rimarranno indipendenti da React e dai DTO di trasporto.
-- La schermata usa due conversazioni dimostrative locali. Il prossimo incremento collega lista e cronologia attraverso port applicativi e mock HTTP. I contratti da confermare sono descritti in [Backend baseline](docs/contracts/backend-baseline.md).
+```text
+src/
+├── app/
+│   ├── router/
+│   ├── App.tsx
+│   └── styles.css
+├── modules/
+│   └── chat/
+│       └── presentation/
+└── main.tsx
+```
 
-Checkpoint Git: `chore: bootstrap react chat frontend`.
+## Integration Status
+
+The frontend is currently a standalone UI prototype.
+Backend contracts are documented separately and are
+not yet established as executable integration contracts.
